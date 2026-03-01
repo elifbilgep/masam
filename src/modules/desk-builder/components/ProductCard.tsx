@@ -40,11 +40,23 @@ export function ProductCard({
         )}
       </div>
 
-      {/* Name */}
+      {/* Name - clickable link if url exists */}
       <div className="flex items-center px-1.5">
-        <span className="text-[10px] text-white/70 leading-tight text-center line-clamp-2">
-          {product.name}
-        </span>
+        {product.url ? (
+          <a
+            href={product.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[10px] text-white/70 leading-tight text-center line-clamp-2 hover:text-[var(--wraith-purple)] transition-colors"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {product.name}
+          </a>
+        ) : (
+          <span className="text-[10px] text-white/70 leading-tight text-center line-clamp-2">
+            {product.name}
+          </span>
+        )}
       </div>
 
       {/* Add / Remove button */}

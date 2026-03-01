@@ -51,11 +51,14 @@ async function runFluxEdit(
   // Ana görsel + ürün referans görselleri
   const allImages = [imageUrl, ...productImageUrls];
 
-  const result = await fal.subscribe('fal-ai/flux-2-pro/edit', {
+  // FLUX.2 Flex Edit — düşük guidance ürün detaylarını korur, yüksek steps kaliteyi artırır
+  const result = await fal.subscribe('fal-ai/flux-2-flex/edit', {
     input: {
       prompt,
       image_urls: allImages,
-      image_size: { width: 1920, height: 1080 },
+      guidance_scale: 3.5,
+      num_inference_steps: 40,
+      image_size: 'landscape_16_9',
       output_format: 'png',
     },
   } as Parameters<typeof fal.subscribe>[1]);
@@ -115,7 +118,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ imageUrl });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Generation failed';
-    console.error('Generation error:', message, error);
+    const body = (error as Record<string, unknown>)?.body;
+    const detail = (error as Record<string, unknown>)?.detail;
+    console.error('Generation error:', message);
+    console.error('Error body:', JSON.stringify(body ?? detail ?? error, null, 2));
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

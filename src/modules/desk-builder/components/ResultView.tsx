@@ -13,9 +13,9 @@ export function ResultView({ onStartOver }: ResultViewProps) {
   const placedProducts = useDeskStore((s) => s.placedProducts);
   const selectedVibe = useDeskStore((s) => s.selectedVibe);
 
-  const usedProductNames = [...new Set(placedProducts.map((p) => p.productId))]
-    .map((id) => products.find((p) => p.id === id)?.name)
-    .filter(Boolean);
+  const usedProducts = [...new Set(placedProducts.map((p) => p.productId))]
+    .map((id) => products.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => !!p);
 
   return (
     <div className="max-w-4xl mx-auto p-6 text-center">
@@ -44,14 +44,26 @@ export function ResultView({ onStartOver }: ResultViewProps) {
       )}
 
       <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-        {usedProductNames.map((name) => (
-          <span
-            key={name}
-            className="px-3 py-1 rounded-full text-xs bg-white/10 text-white/70"
-          >
-            {name}
-          </span>
-        ))}
+        {usedProducts.map((product) =>
+          product.url ? (
+            <a
+              key={product.id}
+              href={product.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1 rounded-full text-xs bg-white/10 text-white/70 hover:bg-[var(--wraith-purple)]/20 hover:text-[var(--wraith-purple)] transition-colors no-underline"
+            >
+              {product.name}
+            </a>
+          ) : (
+            <span
+              key={product.id}
+              className="px-3 py-1 rounded-full text-xs bg-white/10 text-white/70"
+            >
+              {product.name}
+            </span>
+          )
+        )}
         {selectedVibe && (
           <span className="px-3 py-1 rounded-full text-xs bg-[var(--wraith-purple)]/20 text-[var(--wraith-purple)]">
             {selectedVibe}

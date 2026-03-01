@@ -4,5 +4,8 @@ export interface Vibe {
   emoji: string;
   description: string;
   promptSuffix: string;
+  lightingPrompt: string;
+  decorationPrompt: string;
+  environmentPrompt: string;
   gradient: string;
 }

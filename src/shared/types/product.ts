@@ -11,4 +11,6 @@ export interface Product {
   color: string;
   /** Optional rotation fix [x, y, z] in radians applied before auto-scale */
   modelRotation?: [number, number, number];
+  /** Optional product page URL (e.g. wraithesports.com link) */
+  url?: string;
 }

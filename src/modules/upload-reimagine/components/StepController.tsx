@@ -247,7 +247,9 @@ export default function StepController({ onBack }: StepControllerProps) {
                   {selectedVibe && (() => {
                     const vibe = vibes.find((v) => v.id === selectedVibe);
                     return vibe ? (
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${vibe.gradient} text-white`}>
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${vibe.gradient} ${
+                        vibe.id === 'minimal' || vibe.id === 'pink' ? 'text-gray-800' : 'text-white'
+                      }`}>
                         {vibe.emoji} {vibe.name}
                       </span>
                     ) : null;

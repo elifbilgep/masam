@@ -28,6 +28,12 @@ function getProductDescriptions(slots: ProductSlot[]): string {
         const layout = getKeyboardLayout(p.name);
         return `${p.color} ${layout} keyboard (${p.name}) — copy exact keycap colors and housing from reference`;
       }
+      if (p.category === 'monitor') {
+        return `a ${p.color} ${p.name} as the main display`;
+      }
+      if (p.category === 'case') {
+        return `a ${p.color} PC case (${p.name}) placed beside or under the desk`;
+      }
       return `${p.color} ${p.category} (${p.name})`;
     })
     .filter(Boolean);
@@ -44,5 +50,5 @@ export function buildDreamPrompt(
   const screen = screenContent[purposeId] ?? 'software on screen';
   const detailedProducts = getProductDescriptions(slots);
 
-  return `Create a complete desk setup scene from scratch. A modern desk with these Wraith products placed naturally: ${detailedProducts}. Each product must match its reference image precisely — same shape, same proportions, same colors. Do NOT duplicate any product — only one of each. A widescreen monitor showing ${screen}. Clean cable management, no visible wires. ${vibePrompt}. Photorealistic, 4K, sharp, professional photography, slightly elevated camera angle.`;
+  return `Create a complete desk setup scene from scratch. A modern desk with these products placed naturally: ${detailedProducts}. The monitor must show ${screen}. Each product must match its description precisely — same colors, same style. Do NOT duplicate any product — only one of each. Clean cable management, no visible wires. ${vibePrompt}. Photorealistic, 4K, sharp, professional photography, slightly elevated camera angle.`;
 }

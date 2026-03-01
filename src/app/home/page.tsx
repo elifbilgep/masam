@@ -23,10 +23,12 @@ export default function HomePage() {
         <HomeHero />
         <FeatureGrid />
 
-        {/* Bottom section - gallery & products */}
+        {/* Full-bleed 3D product marquee */}
+        <ProductsStrip />
+
+        {/* Bottom section */}
         <section className="relative z-[1] px-6 md:px-12 pb-4 max-w-[1320px] mx-auto flex flex-col gap-4">
           <ShowcaseStrip />
-          <ProductsStrip />
         </section>
 
         <QuickActions />

@@ -62,6 +62,11 @@ export const brandPurposeAffinity: Record<string, Partial<Record<Purpose, number
   '7Hz':       { productivity: 1 },
   Moondrop:    { productivity: 2 },
 
+  // === CASE / KASA ===
+  TRYX:        { gaming: 3, streaming: 2 },
+  Geometric:   { gaming: 2, productivity: 1 },
+  APNX:        { gaming: 2 },
+
   // === WRAITH (kendi markamız — her yerde bonus) ===
   Wraith:      { gaming: 2, productivity: 2, streaming: 2 },
 };
@@ -120,6 +125,11 @@ export const brandVibeAffinity: Record<string, Partial<Record<string, number>>> 
   // Forest / Natural
   Angry:       { forest: 1, cozy: 1 },
   EPOMAKER:    { cozy: 1, minimal: 1 },
+
+  // Case / Kasa
+  TRYX:        { rgb: 3, dark: 2 },
+  Geometric:   { dark: 3, minimal: 2 },
+  APNX:        { dark: 2, minimal: 2 },
 
   // Wraith — her yerde iyi
   Wraith:      { cozy: 2, minimal: 2, rgb: 2, pink: 2, forest: 2, dark: 2 },

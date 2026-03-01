@@ -118,12 +118,18 @@ export function ProductSelector({ onGenerate }: ProductSelectorProps) {
               className="p-4 rounded-[20px] bg-white/65 backdrop-blur-[20px] border border-black/6 flex items-center gap-4"
               variants={fadeInUp}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-14 h-14 object-contain rounded-lg bg-gray-50 shrink-0"
-              />
+              {product.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-14 h-14 object-contain rounded-lg bg-gray-50 shrink-0"
+                />
+              ) : (
+                <div className="w-14 h-14 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center text-gray-300 text-xs">
+                  ?
+                </div>
+              )}
               <div className="flex-1 min-w-0">
                 <p className="text-gray-400 text-xs uppercase tracking-wider">
                   {categoryLabels[slot.category] ?? slot.category}

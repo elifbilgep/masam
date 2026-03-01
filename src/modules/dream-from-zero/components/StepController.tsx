@@ -18,21 +18,21 @@ const purposes: PurposeConfig[] = [
     name: 'Gaming',
     emoji: '\u{1F3AE}',
     description: 'RGB ışıklı rekabetçi setup',
-    categories: ['keyboard', 'mouse', 'mousepad', 'headset'],
+    categories: ['monitor', 'keyboard', 'mouse', 'mousepad', 'headset', 'case'],
   },
   {
     id: 'productivity',
     name: 'Üretkenlik',
     emoji: '\u{1F4BC}',
     description: 'Temiz ve verimli çalışma alanı',
-    categories: ['keyboard', 'mouse', 'mousepad', 'headset'],
+    categories: ['monitor', 'keyboard', 'mouse', 'mousepad', 'headset'],
   },
   {
     id: 'streaming',
     name: 'Streaming',
     emoji: '\u{1F3AC}',
     description: 'Yayın için kamera hazır setup',
-    categories: ['webcam', 'microphone', 'keyboard', 'mousepad', 'mouse'],
+    categories: ['monitor', 'webcam', 'microphone', 'keyboard', 'mousepad', 'mouse'],
   },
 ];
 
@@ -529,7 +529,9 @@ export default function StepController({ onBack }: StepControllerProps) {
                   {selectedVibe && (() => {
                     const vibe = vibes.find((v) => v.id === selectedVibe);
                     return vibe ? (
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${vibe.gradient} text-white`}>
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${vibe.gradient} ${
+                        vibe.id === 'minimal' || vibe.id === 'pink' ? 'text-gray-800' : 'text-white'
+                      }`}>
                         {vibe.emoji} {vibe.name}
                       </span>
                     ) : null;

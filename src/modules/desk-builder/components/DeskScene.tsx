@@ -188,10 +188,6 @@ function DraggableProduct({ instanceId, productId, position, rotation }: Draggab
           updatePosition(instanceId, [x, planeY, z]);
         }
       }}
-      onDoubleClick={(e) => {
-        e.stopPropagation();
-        removeProduct(instanceId);
-      }}
       onWheel={(e) => {
         e.stopPropagation();
         const step = e.deltaY > 0 ? Math.PI / 12 : -Math.PI / 12; // 15° per tick

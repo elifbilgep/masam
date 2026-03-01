@@ -6,20 +6,20 @@ export const purposes: PurposeConfig[] = [
     name: 'Gaming',
     emoji: '🎮',
     description: 'RGB ışıklı rekabetçi setup',
-    categories: ['keyboard', 'mouse', 'mousepad', 'headset'],
+    categories: ['monitor', 'keyboard', 'mouse', 'mousepad', 'headset', 'case'],
   },
   {
     id: 'productivity',
     name: 'Üretkenlik',
     emoji: '💼',
     description: 'Temiz ve verimli çalışma alanı',
-    categories: ['keyboard', 'mouse', 'mousepad', 'headset'],
+    categories: ['monitor', 'keyboard', 'mouse', 'mousepad', 'headset'],
   },
   {
     id: 'streaming',
     name: 'Streaming',
     emoji: '🎬',
     description: 'Yayın için kamera hazır setup',
-    categories: ['webcam', 'microphone', 'keyboard', 'mousepad', 'mouse'],
+    categories: ['monitor', 'webcam', 'microphone', 'keyboard', 'mousepad', 'mouse'],
   },
 ];
