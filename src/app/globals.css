@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --bg-landing: #c8c9cd;
+  --bg-dark: #0a0a0f;
+  --wraith-purple: #7B2D8E;
+  --wraith-purple-dark: #5E1F6E;
+  --wraith-gold: #F5C518;
+  --wraith-gold-light: #FFD84D;
+  --dark: #111;
+  --mid: #6b6e75;
+  --light-mid: #8e919a;
+  --card-bg: rgba(255, 255, 255, 0.45);
+  --card-border: rgba(0, 0, 0, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --radius-pill: 50px;
+  --radius-card: 20px;
+  --blur-glass: 20px;
+}
+
+@theme inline {
+  --color-background: var(--bg-landing);
+  --color-foreground: var(--dark);
+  --color-wraith-purple: var(--wraith-purple);
+  --color-wraith-purple-dark: var(--wraith-purple-dark);
+  --color-wraith-gold: var(--wraith-gold);
+  --color-wraith-gold-light: var(--wraith-gold-light);
+  --color-mid: var(--mid);
+  --color-light-mid: var(--light-mid);
+  --color-glass: var(--card-bg);
+  --color-glass-border: var(--glass-border);
+  --color-card-border: var(--card-border);
+  --color-bg-dark: var(--bg-dark);
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-instrument-serif);
+  --font-pixel: var(--font-pixel);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-landing);
+  color: var(--dark);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+}
+
+.glass-dark {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-card);
+}
+
+/* Pixel text gradient */
+.pixel-gradient {
+  background: linear-gradient(135deg, #7B2D8E, #a855f7, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Dark page scrollbar */
+.dark-page ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+.dark-page ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Home page card animations */
+@keyframes photoFloat1 {
+  0%, 100% { transform: rotate(6deg) translate(0, 0); }
+  50% { transform: rotate(8deg) translate(-4px, -8px); }
+}
+@keyframes photoFloat2 {
+  0%, 100% { transform: rotate(-4deg) translate(0, 0); }
+  50% { transform: rotate(-6deg) translate(4px, -6px); }
+}
+@keyframes vibeFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(6px, -8px); }
+}
+@keyframes vibeFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-6px, -6px); }
+}
+
+/* Ambient background orbs */
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+}
+.orb-purple {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(168,85,247,0.18), transparent 70%);
+  top: -150px; right: -150px;
+  animation: orbFloat1 20s ease-in-out infinite;
+}
+.orb-blue {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(96,165,250,0.14), transparent 70%);
+  bottom: -100px; left: -150px;
+  animation: orbFloat2 25s ease-in-out infinite;
+}
+.orb-pink {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(244,114,182,0.12), transparent 70%);
+  top: 40%; left: 40%;
+  animation: orbFloat3 18s ease-in-out infinite;
+  opacity: 0.3;
+}
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-80px, 60px) scale(1.1); }
+  66% { transform: translate(40px, -40px) scale(0.95); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(100px, -80px); }
+}
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-60px, 40px) scale(1.15); }
+}
