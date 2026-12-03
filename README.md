@@ -28,7 +28,7 @@ One 3D layout, three vibes. The products stay the same, only the light and the r
 
 ### The 3D builder
 
-Every product is a real 3D model (33 GLB models: keyboards, mice, mousepads, monitors, headsets, microphones, a PC case). Add them to the desk, move them around, pick the desk color.
+Every product is a real 3D model (33 GLB models: keyboards, mice, mousepads, monitors, headsets, microphones, a PC case). Each product lands in its own spot, like on a real desk: the monitor at the back, the keyboard in front of it, the mouse on its pad, the headset at the side. Drag anything anywhere, pick the desk color.
 
 ![3D desk builder with products on the desk](docs/screenshots/builder-desk.jpg)
 

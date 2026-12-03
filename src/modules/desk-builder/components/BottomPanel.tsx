@@ -20,6 +20,20 @@ const deskColors: { id: string; label: string; color: string; legColor: string }
   { id: 'black',    label: 'Siyah',        color: '#0f0f0f', legColor: '#080808' },
 ];
 
+// Where each kind of product goes on the 4 x 2 desk (x: left/right, z: back -1 to front +1), like a real setup:
+// monitor at the back, keyboard in front of it, the mouse on its pad to the right, headset and mic at the sides.
+// Without this every product landed at a random spot and they piled into each other.
+const DESK_SLOTS: Partial<Record<ProductCategory, [number, number, number]>> = {
+  monitor: [0, 0, -0.6],
+  keyboard: [-0.3, 0, 0.35],
+  mousepad: [0.75, 0, 0.35],
+  mouse: [0.75, 0, 0.35],
+  headset: [-1.45, 0, 0.25],
+  microphone: [-1.15, 0, -0.55],
+  webcam: [0, 0, -0.85],
+  case: [1.45, 0, -0.45],
+};
+
 export function BottomPanel() {
   const [activeTab, setActiveTab] = useState<TabId>('keyboard');
 
@@ -58,6 +72,14 @@ export function BottomPanel() {
 
   const handleAdd = (productId: string) => {
     if (isPlaced(productId)) return;
+    const category = products.find((p) => p.id === productId)?.category;
+    const slot = category && DESK_SLOTS[category];
+    // a second product of the same kind can't share the spot, so it goes somewhere free as before
+    const taken = placedProducts.some((p) => products.find((q) => q.id === p.productId)?.category === category);
+    if (slot && !taken) {
+      addProduct(productId, slot);
+      return;
+    }
     const randomX = (Math.random() - 0.5) * 2;
     const randomZ = (Math.random() - 0.5) * 1;
     addProduct(productId, [randomX, 0, randomZ]);
