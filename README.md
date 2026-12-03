@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Masam AI
 
-## Getting Started
+**Design your desk with AI.** Built at the Wraith x fal hackathon in Ankara (February 2026).
 
-First, run the development server:
+Pick real products from the Wraith Esports store, set them up on a 3D desk (or upload a photo of your own desk), choose a vibe, and FLUX.2 on fal turns it into a photorealistic desk photo. The products in the result are the real ones you picked, not lookalikes.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## From a 3D desk to a photo
+
+One 3D layout, three vibes. The products stay the same, only the light and the room change.
+
+![The 3D layout](docs/screenshots/builder-desk.jpg)
+
+| Cozy | RGB | Pink |
+|---|---|---|
+| ![Cozy](docs/screenshots/result-cozy.jpg) | ![RGB](docs/screenshots/result-rgb.jpg) | ![Pink](docs/screenshots/result-pink.jpg) |
+
+![Landing page](docs/screenshots/landing.jpg)
+
+## Three ways in
+
+![Home: three ways to design a desk](docs/screenshots/home.jpg)
+
+| | What you do | What the AI does |
+|---|---|---|
+| **Upload & reimagine** | Upload a photo of your desk, pick a purpose (gaming, productivity, streaming) and a vibe | Rebuilds your desk with real Wraith products that fit the purpose and the vibe |
+| **Decorate with Wraith** | Pick a purpose and a vibe, choose the products or leave it to the app | Builds a full desk scene from scratch |
+| **3D desk builder** | Place real 3D products on a virtual desk, like build mode in The Sims | Keeps your layout and turns the render into a photo |
+
+### The 3D builder
+
+Every product is a real 3D model (33 GLB models: keyboards, mice, mousepads, monitors, headsets, microphones, a PC case). Add them to the desk, move them around, pick the desk color.
+
+![3D desk builder with products on the desk](docs/screenshots/builder-desk.jpg)
+
+Then pick a vibe: Cozy, Minimal, RGB, Pink, Forest or Dark. The vibe decides the light, the wall and the small things around the products (a plant, a lamp, LED panels).
+
+![Picking a vibe](docs/screenshots/builder-vibe.jpg)
+
+The photo comes back with the list of products it used, ready to download.
+
+![The result screen](docs/screenshots/builder-result.jpg)
+
+### Upload a photo, or start from nothing
+
+![Upload your desk photo](docs/screenshots/upload.jpg)
+![Start from a purpose](docs/screenshots/dream.jpg)
+
+## How it works
+
+```
+3D snapshot / desk photo   ─┐
+product reference images   ─┼─▶  fal-ai/flux-2-flex/edit  ─▶  photorealistic desk
+LOCK / CHANGE / ADD prompt ─┘    (optional fal-ai/birefnet background removal first)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Snapshot, then edit.** The 3D builder renders the scene to an image, uploads it to fal storage and sends it to FLUX.2 Flex Edit together with each product's reference photo, so the model sees what every product really looks like.
+- **LOCK / CHANGE / ADD prompts.** Every prompt has three parts. LOCK: keep each product's design, color, shape and proportions exactly as in its reference. CHANGE: only the lighting and the environment. ADD: decoration in the empty spaces. Keeping the products intact was the hardest part, and this order is what made it work.
+- **Product-aware details.** The prompt builder reads the catalog. It works out a keyboard's layout from its name (60%, 75%, TKL, full size) and a mousepad's shape from its size, translates Turkish color names to English for the model, and sets what's on the monitor by purpose (a game, a code editor, OBS).
+- **Picking products for you.** When the app chooses, every product in the 565-item catalog gets a score: how well its color fits the vibe plus how well its brand fits the purpose (Lamzu and Pulsar for gaming, NuPhy and Lofree for productivity). It picks among the top three so results don't repeat, and prefers brands it hasn't used yet in the same setup.
+- **Tuned for product fidelity.** Low guidance (3.5) keeps product details, 40 steps for quality, 16:9 output.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 16, React 19, React Three Fiber + drei, Zustand, Framer Motion, Tailwind v4, `@fal-ai/client`
 
-## Learn More
+## Run it
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+echo "FAL_KEY=your_fal_key" > .env.local
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open http://localhost:3000. The 3D models in `public/models` are stored with Git LFS.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Made by
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Elif Bilge Parlak](https://portfolio.elifcodesstudio.com)
